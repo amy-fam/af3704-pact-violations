@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPD violations after NYCHA PACT conversion | Amy Fam (af3704)</title>
+<meta name="description" content="Term project for PLA6619, Columbia GSAPP: HPD housing violations at NYCHA PACT projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#E9E3F6;--sh:#B7A6DD;--ink:#1F1238;--muted:#5E5575;--grid:#D6CBEC;--red:#E8334A;--teal:#2A9D94;--purple:#6B4FA8;--lav:#B7A6DD;--yellow:#F2C94C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;font-size:17px;line-height:1.6;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:rgba(233,227,246,.86);pointer-events:none;z-index:-1}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}.narrow{max-width:1100px}
+h1,h2,h3{letter-spacing:-.01em;font-family:"Unbounded","Arial Black",Impact,sans-serif;font-weight:600;line-height:1.1;margin:0}
+.tag,.kicker,.by,.tcap,.open,.rail span,.blabel,.cardn,.mapn,.credit,.btn,.tabs button{font-family:"IBM Plex Mono",Consolas,"Courier New",monospace}
+.tag{color:var(--red);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.tag.light{color:var(--yellow)}
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(233,227,246,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--grid)}
+.topin{max-width:1100px;margin:0 auto;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;color:var(--ink);text-decoration:none}
+.tabs{display:flex;gap:6px}
+.tabs button{border:2px solid var(--ink);background:transparent;color:var(--ink);padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:.03em}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+#progress{height:4px;width:0;background:var(--red)}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{background:#5F489F url(assets/bg_map.jpg) center/cover no-repeat;color:var(--paper);padding:110px 0 90px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(32px,5.2vw,64px);margin:14px 0 22px}.hero h1 span{color:var(--yellow);font-size:.6em;display:block;margin-top:10px}
+.kicker{color:var(--yellow);font-size:14px;margin:0}.by{font-size:15px;color:#E6DEF7;margin:0 0 26px}
+.credit{max-width:720px;font-size:13px;line-height:1.55;border:1px solid var(--lav);padding:14px 16px;color:var(--paper);margin:0 0 34px}
+.credit b{color:var(--yellow)}
+.down{color:var(--yellow);font-family:"IBM Plex Mono",monospace;font-size:15px;text-decoration:none;font-weight:600}
+/* chapters */
+.chapter{padding:84px 0 20px;scroll-margin-top:60px}
+.chapter h2{font-size:clamp(24px,3.4vw,38px);margin-bottom:20px}
+.lead{font-size:20px;max-width:none;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:26px}
+.card{background:#fff;border:2px solid var(--ink);padding:24px 24px 18px;box-shadow:6px 6px 0 var(--lav)}
+.card:nth-child(2){box-shadow:6px 6px 0 var(--teal)}.card:nth-child(3){box-shadow:6px 6px 0 var(--red)}.card:nth-child(4){box-shadow:6px 6px 0 var(--yellow)}
+.cardn{font-size:13px;color:var(--red);font-weight:600}
+.card h3{font-size:19px;margin:6px 0 12px}.card p{margin:0;font-size:16px}
+.hookband{background:var(--red);color:var(--paper);padding:96px 0;margin-top:70px;scroll-margin-top:60px}
+.hooktext{font-family:"Unbounded","Arial Black",sans-serif;font-size:clamp(26px,4.2vw,50px);line-height:1.15;margin:0 0 40px;max-width:none}
+.bars{max-width:820px}.barrow{display:grid;grid-template-columns:200px 1fr 60px;gap:14px;align-items:center;margin:14px 0}
+.blabel{font-size:14px;font-weight:600}.btrack{height:30px;background:rgba(31,18,56,.28);display:block}
+.btrack i{display:block;height:100%;width:0;background:var(--paper);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.bars.in .btrack i{width:var(--w)}
+.barrow:nth-child(2) .btrack i{background:var(--yellow)}
+.barrow b{font-family:"Unbounded","Arial Black",sans-serif;font-weight:600;font-size:20px}
+.hyps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.hyps li{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;background:#fff;border:2px solid var(--ink);padding:14px 18px}
+.hyps b{font-family:"Unbounded","Arial Black",sans-serif;font-weight:600;font-size:18px;color:var(--purple)}
+.fig{margin:10px 0 30px}.fig img{width:100%;height:auto;display:block;border:2px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--lav)}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
+.zoom::after{content:"Click to enlarge";position:absolute;right:12px;bottom:12px;background:var(--ink);color:var(--paper);font:600 11px "IBM Plex Mono",monospace;padding:4px 8px;opacity:0;transition:.2s}
+.zoom:hover::after{opacity:.92}
+.two{display:block}
+.mapblock{margin:34px 0 46px}.mapblock h3{font-size:19px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.mapn{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:600}
+.mapblock p{margin:0 0 12px}
+.mapwrap{border:2px solid var(--ink);box-shadow:8px 8px 0 var(--teal);background:#fff}
+.mapwrap iframe{display:block;width:100%;height:620px;border:0}
+.open{display:inline-block;margin-top:14px;font-size:13px;color:var(--purple);font-weight:600}
+.closing{background:#5F489F url(assets/bg_map.jpg) center/cover no-repeat;color:var(--paper);padding:100px 0;margin-top:84px;scroll-margin-top:60px}
+.endtext{font-family:"Unbounded","Arial Black",sans-serif;font-size:clamp(20px,2.6vw,30px);line-height:1.35;max-width:none;margin:0 0 34px}
+.btn{display:inline-block;background:var(--yellow);color:var(--ink);padding:12px 20px;text-decoration:none;font-weight:600;font-size:14px;border:2px solid var(--yellow)}
+.btn:hover{background:transparent;color:var(--yellow)}
+/* chapter rail */
+.rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:40}
+.rail a{display:flex;justify-content:flex-end;align-items:center;gap:8px;text-decoration:none;color:var(--muted)}
+.rail a::after{content:"";width:11px;height:11px;border:2px solid var(--ink);background:var(--paper);border-radius:50%;flex:none}
+.rail a.on::after{background:var(--red);border-color:var(--red)}
+.rail span{font-size:11px;opacity:0;transform:translateX(6px);transition:.2s;background:var(--ink);color:var(--paper);padding:2px 6px;white-space:nowrap}
+.rail a:hover span,.rail a.on span{opacity:1;transform:none}
+body:has(#method.on) .rail{display:none}
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* methodology */
+.mhero{background:#5F489F url(assets/bg_map.jpg) center/cover no-repeat;color:var(--paper);padding:80px 0 56px}
+.mhero h1{font-size:clamp(26px,4vw,44px);margin:10px 0 14px}
+.prose{padding-top:46px;padding-bottom:30px}
+.msec{margin:0 0 44px}.msec h3{font-size:21px;margin-bottom:14px;color:var(--purple)}
+.msec p{margin:0 0 14px}
+.tbl{margin:20px 0 26px}.tcap{font-size:13px;font-weight:600;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.tscroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}
+th{background:var(--ink);color:var(--paper);text-align:left;padding:9px 12px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:600}
+td{padding:9px 12px;border-bottom:1px solid var(--grid);vertical-align:top}
+.sources{padding-left:22px;font-size:14.5px}.sources li{margin-bottom:10px;word-break:break-word}
+.sources a,.prose a{color:var(--purple)}
+.ai{background:#fff;border:2px solid var(--ink);padding:22px 24px;box-shadow:6px 6px 0 var(--yellow)}
+.ai h3{margin-bottom:10px}
+footer{border-top:1px solid var(--grid);padding:26px 0 40px;font-size:13px;color:var(--muted);font-family:"IBM Plex Mono",monospace;margin-top:0}
+/* lightbox */
+#lightbox{position:fixed;inset:0;background:rgba(31,18,56,.94);z-index:100;display:grid;place-items:center;padding:24px;cursor:zoom-out}
+#lightbox[hidden]{display:none}#lightbox img{max-width:96vw;max-height:92vh;background:#fff}
+#lightbox button{position:absolute;top:10px;right:18px;background:none;border:0;color:#fff;font-size:42px;cursor:pointer}
+@media(max-width:1240px){.rail{display:none}}
+@media(max-width:820px){.cards{grid-template-columns:1fr}.barrow{grid-template-columns:1fr 50px;}.barrow .blabel{grid-column:1/-1}
+.mapwrap iframe{height:520px}.brand{font-size:11px}.hero{padding:70px 0 60px}.chapter{padding-top:60px}}
+
+/* colour bands: pale teal, peach and yellow alternate with the lavender page */
+.band-teal{--sh:#6B4FA8;background:#D3EEEA}
+.band-peach{--sh:#E8334A;background:#FADFDA}
+.band-yellow{--sh:#2A9D94;background:#FBF0C5}
+.chapter[class*="band-"]{padding-bottom:70px;margin-top:40px}
+.fig img{box-shadow:8px 8px 0 var(--sh)}
+.band-teal .card,.band-peach .card,.band-yellow .card{background:#fff}
+.band-peach .tag,.band-teal .tag{color:#C21F36}
+.band-teal .tag{color:#1C7A72}
+.band-yellow .tag{color:#B3261E}
+th{background:var(--purple)}
+
+/* motion: each element moves in step with your scrolling and finishes once it is fully on screen.
+   script.js sets --p (0 to 1) on every .reveal element. Off for visitors who prefer reduced motion. */
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .view.on{animation:viewin .8s ease both}
+  @keyframes viewin{from{opacity:0}to{opacity:1}}
+  .hero .kicker,.hero h1,.hero .by{animation:heroin 1.3s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1{animation-delay:.25s}.hero .by{animation-delay:.55s}
+  @keyframes heroin{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  .hero .wrap{transform:translateY(var(--py,0px));opacity:var(--po,1);will-change:transform,opacity}
+  /* headings, labels and paragraphs: slide in from the left */
+  .reveal{opacity:min(1,calc(var(--p,1)*1.5));transform:translateX(calc((1 - var(--p,1))*-70px))}
+  /* context cards: left column from the left, right column from the right, rising */
+  .card.reveal:nth-child(odd){transform:translate(calc((1 - var(--p,1))*-90px),calc((1 - var(--p,1))*40px))}
+  .card.reveal:nth-child(even){transform:translate(calc((1 - var(--p,1))*90px),calc((1 - var(--p,1))*40px))}
+  /* hypotheses: grow out from the left edge */
+  .hyps li.reveal{transform:scaleX(calc(.6 + var(--p,1)*.4));transform-origin:left center}
+  /* maps: rise and scale up */
+  .mapblock.reveal{transform:translateY(calc((1 - var(--p,1))*80px)) scale(calc(.94 + var(--p,1)*.06))}
+  /* charts: uncovered from top to bottom, like a sheet being pulled down */
+  .fig.reveal{opacity:1;transform:none}
+  .fig.reveal img{clip-path:inset(0 0 calc((1 - var(--p,1))*100%) 0);transform:translateY(calc((1 - var(--p,1))*-24px))}
+  .fig.reveal.in img{clip-path:inset(-14px -14px -14px -14px);transform:none}
+  /* big statement text */
+  .hooktext.reveal,.endtext.reveal{transform:translateY(calc((1 - var(--p,1))*50px))}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+.mhero .tag{color:var(--yellow)}
+</style></head>
+<body>
+<header class="top"><div class="topin">
+  <a class="brand" href="#top" data-tab="story">AF3704 &middot; HPD violations at PACT projects</a>
+  <nav class="tabs"><button data-tab="story" class="on">Story</button><button data-tab="method">Methodology</button></nav>
+</div><div id="progress"></div></header>
+<nav class="rail" aria-label="Chapters"><a href="#c-before" title="Context"><span>Context</span></a><a href="#c-hook" title="The gap"><span>The gap</span></a><a href="#c-question" title="Question"><span>Question</span></a><a href="#c-projects" title="Projects"><span>Projects</span></a><a href="#c-construction" title="Over time"><span>Over time</span></a><a href="#c-maps" title="Maps"><span>Maps</span></a><a href="#c-severity" title="Severity"><span>Severity</span></a><a href="#c-bench" title="City"><span>City</span></a><a href="#c-311" title="311"><span>311</span></a><a href="#c-limits" title="Limits"><span>Limits</span></a><a href="#c-end" title="Conclusion"><span>Conclusion</span></a></nav>
+<main id="story" class="view on">
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">PLA6619 &middot; Introduction to Urban Data and Informatics &middot; Columbia GSAPP</p>
+    <h1>HPD violations<br><span>after NYCHA PACT conversion</span></h1>
+    <p class="by">Amy Fam &middot; UNI af3704 &middot; Instructor: Tim Yoshimura Small &middot; December 2026</p>
+  </div>
+</section>
+
+<section class="chapter" id="c-before"><div class="wrap">
+  <p class="tag reveal">01 &nbsp;Context</p>
+  <h2 class="reveal">Project information</h2>
+    <div class="cards"><article class="card reveal"><span class="cardn">01</span><h3>What is PACT?</h3><p>PACT (Permanent Affordability Commitment Together) transitions NYCHA public housing developments to private partners so they can fund major repairs or new construction while staying permanently affordable. This study covers 30 converted projects throughout NYC (29 have violations on record).</p></article><article class="card reveal"><span class="cardn">02</span><h3>What is HPD?</h3><p>The city’s Department of Housing Preservation and Development enforces the Housing Maintenance Code. Building owners are issued violations when an inspector confirms a problem. Inspections typically occur after 311 complaints or Housing Court orders.</p></article><article class="card reveal"><span class="cardn">03</span><h3>Why is this important?</h3><p>PACT moves NYCHA developments to private management in exchange for funding for construction and repairs. Residents live with the outcome, so it is important to check with data whether conditions actually improve.</p></article><article class="card reveal"><span class="cardn">04</span><h3>Why no “before”?</h3><p>Before conversions, HPD rarely inspected NYCHA developments, as NYCHA has its own system for complaints and repairs. Publicly available data of court-ordered NYCHA inspections only starts in September 2025.</p></article></div>
+</div></section>
+
+<section class="hookband" id="c-hook"><div class="wrap">
+  <p class="hooktext reveal">Two projects hold 9% of the apartments but 22% of the violations.</p>
+  <div class="bars reveal">
+    <div class="barrow"><span class="blabel">Share of apartments</span><span class="btrack"><i style="--w:8.7%"></i></span><b>9%</b></div>
+    <div class="barrow"><span class="blabel">Share of violations</span><span class="btrack"><i style="--w:22.5%"></i></span><b>22%</b></div>
+  </div>
+</div></section>
+
+<section class="chapter band-teal" id="c-question"><div class="wrap">
+  <p class="tag reveal">02 &nbsp;Question</p>
+  <h2 class="reveal">Research inquiry and hypotheses</h2>
+    <p class="lead reveal">After NYCHA developments convert through PACT, how do HPD violations differ across projects and over time, and how serious are they?</p>
+  <ul class="hyps"><li class="reveal"><b>H1</b><span>Violations are elevated while a project is under construction.</span></li><li class="reveal"><b>H2</b><span>Violation rates differ across projects, with a few far above the rest.</span></li><li class="reveal"><b>H3</b><span>A large share of violations are serious (Class C), and some stay open a long time.</span></li></ul>
+</div></section>
+
+<section class="chapter" id="c-projects"><div class="wrap">
+  <p class="tag reveal">03 &nbsp;Across projects</p>
+  <h2 class="reveal">Violation rates are not consistent</h2>
+  <p class="lead reveal">Violations are normalized per 100 apartments per year since each project’s own conversion, so large and small, new and old projects compare directly. Annual rates range from 4 to 107. Two projects, Frederick Samuel Apartments and Reid Apartments + Park Rock Consolidated, sit above the outlier fence of 50.</p>
+  <figure class="fig reveal"><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart1_violation_rate_by_project.jpg" alt="Lollipop chart of violations per 100 apartments per year since conversion for the 15 highest-rate PACT projects. Frederick Samuel Apartments (107) and Reid Apartments plus Park Rock Consolidated (62) are above the outlier fence of 50. The median is 17."></button></figure>
+</div></section>
+
+<section class="chapter band-peach" id="c-construction"><div class="wrap">
+  <p class="tag reveal">04 &nbsp;Over time</p>
+  <h2 class="reveal">Construction lines up with the early peak</h2>
+  <p class="lead reveal">Median rates look highest in Years 1 and 2 (about 15 per 100 apartments), then fall to about 8. This lines up with construction status: projects still under construction have between 23 and 37 violations per 100 apartments in Years 1 and 2, while completed projects have between 6 and 8. Across the 12 projects followed for four years, 6 improved and 6 got worse.</p>
+  <figure class="fig reveal"><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart8_construction_split.jpg" alt="Left: median violations per 100 apartments by year since conversion for projects still under construction (23.4 in Year 1, 36.8 in Year 2) and completed projects (6.4 to 10.0). Right: the same 12 projects in Years 1 to 2 versus Years 3 to 4; six fell and six rose."></button></figure>
+</div></section>
+
+<section class="chapter band-yellow" id="c-maps"><div class="wrap">
+  <p class="tag reveal">05 &nbsp;Interactive maps</p>
+  <h2 class="reveal">Where the violations are</h2>
+  <p class="lead reveal">Hover or click a dot for details.</p>
+  <div class="mapblock reveal"><h3><span class="mapn">1</span>All violations, by lot</h3><div class="mapwrap"><iframe src="assets/maps/af3704_map_projects.html" title="All violations, by lot" loading="lazy"></iframe></div><a class="open" href="assets/maps/af3704_map_projects.html" target="_blank" rel="noopener">Open map full screen</a></div><div class="mapblock reveal"><h3><span class="mapn">2</span>Violations by inspection year</h3><p>Press play or drag the slider. 2026 is a partial year.</p><div class="mapwrap"><iframe src="assets/maps/af3704_map_timelapse.html" title="Violations by inspection year" loading="lazy"></iframe></div><a class="open" href="assets/maps/af3704_map_timelapse.html" target="_blank" rel="noopener">Open map full screen</a></div><div class="mapblock reveal"><h3><span class="mapn">3</span>Violations by years since conversion</h3><p>Year 1 is the first year after each project’s own conversion date.</p><div class="mapwrap"><iframe src="assets/maps/af3704_map_years_since_conversion.html" title="Violations by years since conversion" loading="lazy"></iframe></div><a class="open" href="assets/maps/af3704_map_years_since_conversion.html" target="_blank" rel="noopener">Open map full screen</a></div>
+</div></section>
+
+<section class="chapter" id="c-severity"><div class="wrap">
+  <p class="tag reveal">06 &nbsp;Severity</p>
+  <h2 class="reveal">Violation severity and speed of closure</h2>
+  <p class="lead reveal">Class C (immediately hazardous) represents 39% of violations. Among closed violations, Class C closes fastest. The median is 142 days versus 328 for Class A and 337 for B, yet 15% of Class C violations 180 days old or longer are still open. Today 1,626 Class C violations remain open, with a median age of 271 days. Of total violations, heat and pests are the most dangerous problems, while paint and doors are the most common.</p>
+  <div class="two">
+    <figure class="fig reveal"><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart3_closure_speed.jpg" alt="Clustered columns: median days to close (Class A 328, B 337, C 142) and median days open so far (A 147, B 213, C 271)."></button></figure>
+    <figure class="fig reveal"><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart4_problem_types.jpg" alt="Waffle chart of violation types. Paint and plaster 22.7% and doors and windows 18.6% are most common; heat and hot water (96% Class C) and pests (95% Class C) are the most dangerous."></button></figure>
+  </div>
+</div></section>
+
+<section class="chapter" id="c-bench"><div class="wrap"><p class="tag reveal">07 &nbsp;Compared with the city</p><h2 class="reveal">PACT compared to other large buildings</h2><p class="lead reveal">Per 100 apartments, PACT projects have fewer violations each year than other large private buildings. This does not automatically mean better conditions, because violations follow complaints, inspections, and repairs.</p><figure class="fig reveal"><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart10_benchmark.jpg" alt="Grouped columns of violations per 100 apartments in each calendar year 2021 to 2025. PACT projects: 14.7, 11.8, 16.1, 22.6, 22.1. Other large buildings in the same community districts: 29.4, 29.8, 34.6, 43.0, 39.6. Citywide sample: 20.5, 20.0, 24.6, 31.6, 28.4."></button></figure></div></section>
+
+<section class="chapter band-teal" id="c-311"><div class="wrap">
+  <p class="tag reveal">08 &nbsp;The missing &ldquo;before&rdquo;</p>
+  <h2 class="reveal">HPD Complaints begin at conversion</h2>
+  <p class="lead reveal">A proper comparison needs a “before,” and the data does not have any publicly available pre-conversion data. To test if 311 supports a before sample, the analysis pulls 112,248 requests for the same tax lots. In the four years before conversion there were only 77 records in total. This likely reflects that NYCHA tenants’ calls went through NYCHA, not HPD.</p>
+  <figure class="fig reveal"><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart9_311_complaints.jpg" alt="Bar chart of median 311 housing complaints per 100 apartments: 0.0 in each of the four years before conversion, then 19.9, 17.4, 17.8, 12.0, 12.1 and 13.8 in Years 1 to 6."></button></figure>
+</div></section>
+
+<section class="chapter band-peach" id="c-limits"><div class="wrap">
+  <p class="tag reveal">09 &nbsp;Limits</p>
+  <h2 class="reveal">Data fallibility</h2>
+  <p class="lead reveal">Four projects converted less than a year ago and are left out of the project rates. Later years include fewer projects, only 7 projects converted 6 or more years ago. Violations don’t just reflect conditions, they are also representative of inspection and reporting frequencies. The public record of court-ordered NYCHA inspections begins in September 2025, and there is no other publicly available log of violations pre-conversion. Open violations may not necessarily still be ongoing, forgetting to close the ticket is a possibility.</p>
+</div></section>
+
+<section class="closing" id="c-end"><div class="wrap">
+  <p class="tag light reveal">10 &nbsp;Conclusion</p>
+  <p class="endtext reveal">After conversion, violations concentrate in a few projects and in those still under construction. Many are serious, and while the most serious violations close fastest, many stay open for months. Among the 12 projects followed for four years, violations fell in half of them, so conditions after construction are mixed.</p>
+  <a class="btn" href="#methodology" data-tab="method">Read the methodology &rarr;</a>
+</div></section>
+</main>
+<main id="method" class="view">
+<section class="mhero"><div class="wrap narrow">
+  <p class="tag">Methodology</p>
+  <h1>Data cleaning and analysis steps</h1>
+  <p class="by">Amy Fam &middot; af3704 &middot; PLA6619 &middot; December 2026</p>
+</div></section>
+<div class="wrap narrow prose">
+  <section class="msec"><h3>1. Question and data</h3><p>This project asks how HPD housing violations differ across NYCHA PACT projects compared to each other, over time since conversion, and how serious they are. The identifying field across datasets is the tax lot number (BBL). I matched the 494 tax lots of the 30 converted projects on NYCHA’s PACT list to HPD’s Housing Maintenance Code Violations. The violation data were downloaded through the NYC Open Data API. The PACT conversion list includes each project’s conversion date, apartment count, construction status, developers and property managers. The violations run from December 2015 to October 22, 2026.</p><p>The final table holds 20,985 violations on 29 projects, because one converted project has no violations on record. Apartments are summed from the PACT list’s development rows, and violations are counted by tax lot.</p><div class="tbl"><p class="tcap">Table 1. Data sources</p><div class="tscroll"><table><thead><tr><th>Dataset</th><th>Publisher</th><th>Used for</th><th>Coverage/date</th></tr></thead><tbody><tr><td>Housing Maintenance Code Violations</td><td>NYC HPD</td><td>Violations on PACT tax lots</td><td>Dec 2015 to Oct 22, 2026</td></tr><tr><td>PACT Projects Dataset (PDF)</td><td>NYCHA</td><td>Conversion dates, apartments, status, managers</td><td>October 2026 version</td></tr><tr><td>Development Data Book</td><td>NYCHA</td><td>Linking developments to tax lots</td><td>As of Jan 1, 2025</td></tr><tr><td>311 Service Requests, 2020 to Present</td><td>NYC 311</td><td>Testing for a complaint baseline</td><td>Jan 2020 to Dec 20, 2026</td></tr><tr><td>Housing Maintenance Code Violations, NYCHA properties</td><td>NYC HPD</td><td>Testing for pre-conversion violations</td><td>Sept 2025 to Dec 2026</td></tr><tr><td>2020 Census Tracts, clipped to shoreline</td><td>NYC DCP</td><td>NYC map outlines</td><td>2020</td></tr><tr><td>TIGER/Line tracts and roads</td><td>US Census Bureau</td><td>New Jersey outlines and street grid</td><td>2020</td></tr><tr><td>PLUTO</td><td>NYC DCP</td><td>Apartments and community district for the comparison</td><td>Current release</td></tr></tbody></table></div></div><div class="tbl"><p class="tcap">Table 2. Variables matched</p><div class="tscroll"><table><thead><tr><th>Item</th><th>Count</th></tr></thead><tbody><tr><td>Converted projects with tax lot matches</td><td>30</td></tr><tr><td>Tax lots matched</td><td>494</td></tr><tr><td>HPD violations matched</td><td>20,985</td></tr><tr><td>Projects with at least one violation</td><td>29</td></tr><tr><td>Projects with a full year of data</td><td>25</td></tr><tr><td>Violations still open</td><td>3,711</td></tr><tr><td>Violations inspected before conversion</td><td>343</td></tr><tr><td>311 requests matched</td><td>112,248</td></tr></tbody></table></div></div></section><section class="msec"><h3>2. Measures and tests</h3><p>Violation rates are calculated by including violations inspected on or after the project’s conversion date, divided by its apartments and by its years on record. Graphs and visuals that count by year, start from each project’s own conversion date, in full years only, so a project appears in Year 3 only if three full years have passed by the end of the data. Only the 25 projects with at least one full year of data get a yearly rate; the four most recent conversions are left out.</p><p>To test H1, I checked by comparing numbers, not by a statistical test. Projects marked Under Construction or Construction Complete are compared at the same year since conversion and in the same calendar year. Additionally, the 12 projects with four years of data from their early years 1 and 2 are followed into later years 3 and 4, to see if violations decrease after construction.</p><p>To test H2, I looked at whether a few projects sit well above the rest, using the standard outlier fence (the third quartile plus 1.5 times the interquartile range, 50.3).</p><p>To test H3, I looked at Class C’s share of violations, with a 95% confidence interval from resampling projects 2,000 times. I also looked at how long open Class C violations have stayed open.</p><div class="tbl"><p class="tcap">Table 3. Hypothesis results</p><div class="tscroll"><table><thead><tr><th>Hypothesis</th><th>Result</th><th>Finding</th></tr></thead><tbody><tr><td>H1 Elevated under construction</td><td>Years 1 and 2: 23.4 and 36.8 per 100 apartments (under construction) vs 6.4 and 8.2 (complete)</td><td>Higher while under construction</td></tr><tr><td>H2 A few far above the rest</td><td>Median 17.4 per 100 apartments a year (25 projects); fence 50.3; two projects above; top two average 4.9 times the median; 22.5% of violations on 8.7% of apartments</td><td>Two projects above the fence</td></tr><tr><td>H3 Serious and slow to close</td><td>Class C 39.4%; open Class C median age 271 days</td><td>Class C is common, and open ones are old</td></tr></tbody></table></div></div><div class="tbl"><p class="tcap">Table 4. Five highest-rate projects (per 100 apartments per year)</p><div class="tscroll"><table><thead><tr><th>Project</th><th>Violations</th><th>Apartments</th><th>Years on record</th><th>Rate per year</th></tr></thead><tbody><tr><td>Frederick Samuel Apartments</td><td>1,465</td><td>664</td><td>2.1</td><td>106.6</td></tr><tr><td>Reid Apartments + Park Rock Consolidated</td><td>3,076</td><td>1,696</td><td>2.9</td><td>62.5</td></tr><tr><td>Sack Wern</td><td>394</td><td>411</td><td>2.3</td><td>41.3</td></tr><tr><td>Metro North Plaza &amp; White</td><td>201</td><td>521</td><td>1.1</td><td>36.1</td></tr><tr><td>Manhattanville</td><td>698</td><td>1,272</td><td>1.9</td><td>29.5</td></tr></tbody></table></div></div></section><section class="msec"><h3>3. Geospatial work</h3><p>Each violation has spatial coordinates in the data. The interactive maps place one dot per tax lot at the median of its violations’ coordinates, which are sized by violations and colored by the share that are Class C. The interactive maps use a time slider to show change over the years since conversion. The static three-panel map could not use web tiles because Python on my computer could not download them. Instead I used NYC Department of City Planning 2020 census tracts, clipped to the shoreline, and US Census TIGER/Line 2020 tracts and roads for New Jersey and the street grid, all projected to Web Mercator.</p></section><section class="msec"><h3>4. Datasets not used</h3><p>For this project, I wanted a baseline of violations before the PACT conversions. Two datasets were added to look for a pre-conversion baseline. The first is NYC 311 requests for the same tax lots. I found 112,248 requests from January 2020 to December 2026 and filtered them to HPD’s housing complaint types. Unfortunately, they are almost absent before conversion, with only 77 in the four prior years. This suggests that complaints were recorded elsewhere. It may also be that residents had to navigate a new reporting system, which could lower reporting in the early years after conversion. Additionally I investigated HPD’s dataset of violations from court-ordered NYCHA inspections, however this dataset begins in September 2025 and matches only 4 of the 494 lots, so I excluded it.</p></section><section class="msec"><h3>5. How the final path changed</h3><p>The first plan of this analysis was a before-and-after PACT conversion comparison. The 311 and court-inspection data showed there is no comparable “before,” so the project became a study of what happens after conversion and how it varies across projects. I could still track changes over time since conversion, which led to the finding of higher rates in Years 1 and 2. I also found large differences across projects, which suggests they may have differed before conversion too.</p><p>Since I could not compare PACT conversions against their own pre-conversion baseline, I compared them to city-wide and neighboring building averages. The comparison uses violations issued in each calendar year from 2021 to 2025, per 100 apartments. Comparison buildings come from PLUTO: tax lots with 20 or more apartments that are not city or public owned, and were chosen from either the 30 community districts that contain PACT lots (15,528 lots) or in a random citywide sample from 4,000 lots. Each rate is calculated by total violations divided by total apartments.</p><p>The tools I used during this analysis changed too. For example, an animated plotly map never drew its dots, so I rebuilt it in folium. I tried CARTO base maps, which require an API key, but the tiles still would not load in Python (the requests were blocked), so the static map moved from web tiles to tracts and streets from public Census files. Time-slider labels once slipped by a day because of time zones, and setting timestamps to noon UTC fixed it.</p><p>My analysis ran in Python using Spyder and the following libraries: pandas, numpy, matplotlib, duckdb, geopandas, requests, folium. The website is HTML, CSS and JavaScript hosted on GitHub Pages.</p></section><section class="msec"><h3>6. Future steps</h3><p>Because the court-ordered NYCHA inspection data is too new to use here, it would be worth repeating this analysis in a few years, when more projects have converted and more pre-conversion data may be available.</p></section>
+  <section class="msec"><h3>Supporting visuals</h3>
+    <p>These charts support the story but are not needed to follow it.</p><figure class="fig "><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart2_violations_by_year_since_conversion.jpg" alt="Median violations per 100 apartments by year since conversion: 15.3, 15.0, 7.9, 10.1, 9.3, 7.2."></button></figure><figure class="fig "><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart5_rent_impairing.jpg" alt="Top 10 projects by share of rent-impairing violations; Boston Secor, Boston Road Plaza and Middletown Plaza is highest at 27.3% against 11.7% overall."></button></figure><figure class="fig "><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart6_property_manager.jpg" alt="Violations per 100 apartments per year for the five property managers with two or more PACT projects, from 5.5 to 16.2."></button></figure><figure class="fig "><button class="zoom" aria-label="Enlarge chart"><img src="assets/af3704_chart7_three_panel_map.jpg" alt="Three static maps of tax lots with HPD violations in Year 1, Year 2 and Year 3 and later after conversion."></button></figure></section>
+  <section class="msec"><h3>Sources</h3><ol class="sources"><li>NYC Department of Housing Preservation and Development. <i>Housing Maintenance Code Violations</i>. NYC Open Data. <a href="https://data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Violations/wvxf-dwi5">data.cityofnewyork.us/Housing-Development/Housing-Maintenance-Code-Violations/wvxf-dwi5</a>. Data through October 22, 2026.</li><li>NYC Housing Authority. <i>PACT Projects Dataset</i> (PDF, October 2026 version). <a href="https://www.nyc.gov/assets/nycha/downloads/pdf/pact/pact-projects-dataset.pdf">nyc.gov/assets/nycha/downloads/pdf/pact/pact-projects-dataset.pdf</a>. Source of conversion dates, apartment counts, construction status, developers and property managers.</li><li>NYC Housing Authority. <i>Development Data Book</i>. NYC Open Data. <a href="https://data.cityofnewyork.us/d/evjd-dqpz">data.cityofnewyork.us/d/evjd-dqpz</a>. As of January 1, 2025.</li><li>NYC 311. <i>311 Service Requests from 2020 to Present</i>. NYC Open Data. <a href="https://data.cityofnewyork.us/d/erm2-nwe9">data.cityofnewyork.us/d/erm2-nwe9</a>. Accessed December 20, 2026.</li><li>NYC Department of Housing Preservation and Development. <i>Housing Maintenance Code Violations NYCHA properties</i>. NYC Open Data. <a href="https://data.cityofnewyork.us/d/im9z-53hg">data.cityofnewyork.us/d/im9z-53hg</a>. Accessed December 20, 2026.</li><li>NYC Department of City Planning. <i>2020 Census Tracts (clipped to shoreline)</i>. Used for tract outlines on the maps.</li><li>US Census Bureau. <i>TIGER/Line Shapefiles 2020</i>: census tracts (New Jersey) and roads (NYC and New Jersey counties). <a href="https://www2.census.gov/geo/tiger/TIGER2020/">www2.census.gov/geo/tiger/TIGER2020</a>.</li><li>NYC Department of City Planning. <i>Primary Land Use Tax Lot Output (PLUTO)</i>. NYC Open Data. <a href="https://data.cityofnewyork.us/d/64uk-42ks">data.cityofnewyork.us/d/64uk-42ks</a>. Accessed December 2026.</li><li>NYC Department of Housing Preservation and Development. <i>About Code Enforcement</i>. <a href="https://www.nyc.gov/site/hpd/services-and-information/code-enforcement.page">nyc.gov/site/hpd/services-and-information/code-enforcement.page</a>.</li><li>NYC Department of Housing Preservation and Development. <i>Violations Issued as a Result of Court-Ordered NYCHA Inspections to Now Appear on HPD Online</i>. <a href="https://www.nyc.gov/site/hpd/news/070-25/violations-issued-result-court-ordered-nycha-inspections-now-appear-hpd-online">nyc.gov/site/hpd/news/070-25/violations-issued-result-court-ordered-nycha-inspections-now-appear-hpd-online</a>.</li><li>Esri. <i>World Light Gray Canvas Base</i> map tiles in the interactive maps. Tiles &copy; Esri.</li></ol></section>
+</div>
+</main>
+<footer><div class="wrap"><p>Amy Fam &middot; af3704 &middot; PLA6619 Introduction to Urban Data and Informatics, Columbia GSAPP</p></div></footer>
+<div id="lightbox" hidden><button aria-label="Close">&times;</button><img alt=""></div>
+<script>(function(){
+var story=document.getElementById('story'),method=document.getElementById('method');
+var btns=document.querySelectorAll('.tabs button');
+function show(tab){
+  story.classList.toggle('on',tab==='story');method.classList.toggle('on',tab==='method');
+  btns.forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab)});
+}
+function route(){
+  var h=location.hash.slice(1);
+  if(h==='methodology'){show('method');window.scrollTo(0,0);return;}
+  show('story');
+  if(h){var el=document.getElementById(h);if(el){el.scrollIntoView();}}
+}
+btns.forEach(function(b){b.addEventListener('click',function(){
+  if(b.dataset.tab==='method'){location.hash='methodology';}else{location.hash='top';}
+  route();
+});});
+window.addEventListener('hashchange',route);
+route();
+// reveal on scroll: progress (--p) follows the scroll position, so the motion is slow and ends when the element is fully in view
+var revs=[].slice.call(document.querySelectorAll('.reveal')).map(function(el){return {el:el,p:0,done:false}});
+var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ease(t){return t*t*(3-2*t);}
+function reveal(){
+  var vh=window.innerHeight;
+  revs.forEach(function(r){
+    if(r.done)return;
+    if(still){r.done=true;r.el.classList.add('in');return;}
+    var b=r.el.getBoundingClientRect();
+    if(b.height===0)return;
+    var start=vh*0.96;
+    var target=Math.max(vh*0.12,Math.min(vh*0.58,vh*0.94-b.height));
+    var t=(start-b.top)/(start-target);
+    t=Math.max(0,Math.min(1,t));
+    if(t>r.p)r.p=t;
+    r.el.style.setProperty('--p',ease(r.p).toFixed(3));
+    if(r.p>=1){r.done=true;r.el.classList.add('in');}
+    else if(r.p>0.85&&r.el.classList.contains('bars'))r.el.classList.add('in');
+  });
+}
+window.addEventListener('scroll',reveal,{passive:true});window.addEventListener('resize',reveal);
+revs.forEach(function(r){r.el.style.setProperty('--p','0');});
+reveal();
+// hero drifts up and fades as you scroll; the grid moves slower (parallax)
+var hero=document.querySelector('.hero');
+function heroMove(){
+  if(!hero||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var y=Math.min(window.scrollY,hero.offsetHeight);
+  hero.style.setProperty('--py',(y*0.22)+'px');
+  hero.style.setProperty('--po',Math.max(0,1-y/(hero.offsetHeight*0.9)));
+  hero.style.setProperty('--gy',(y*0.4)+'px');
+}
+window.addEventListener('scroll',heroMove,{passive:true});heroMove();
+// progress bar
+var bar=document.getElementById('progress');
+function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';}
+window.addEventListener('scroll',prog,{passive:true});prog();
+// active chapter in the side rail
+var links=[].slice.call(document.querySelectorAll('.rail a'));
+var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+  links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)});}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(function(s){if(s)io2.observe(s)});
+// lightbox
+var lb=document.getElementById('lightbox'),lbi=lb.querySelector('img');
+document.addEventListener('click',function(e){
+  var z=e.target.closest('.zoom');
+  if(z){var img=z.querySelector('img');lbi.src=img.src;lbi.alt=img.alt;lb.hidden=false;return;}
+  if(!lb.hidden){lb.hidden=true;}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true;});
+})();
+</script>
+</body></html>
